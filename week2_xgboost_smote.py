@@ -60,7 +60,7 @@ plt.title("Confusion Matrix - XGBoost with SMOTE")
 plt.xlabel("Predicted")
 plt.ylabel("Actual")
 plt.tight_layout()
-plt.savefig("D:/projects/TATA INTERSHIP/xgb_smote_confusion_matrix.png")
+plt.savefig("xgb_smote_confusion_matrix.png")
 plt.close()
 
 # === Predict on All Data ===
@@ -78,5 +78,5 @@ def label_risk(prob):
 df["Risk_Segment_XGB"] = df["Delinquency_Prob_XGB"].apply(label_risk)
 
 # Save output
-df.to_csv("D:/projects/TATA INTERSHIP/customer_risk_segmentation_xgb.csv", index=False)
+df.to_csv("customer_risk_segmentation_xgb.csv", index=False)
 print("✅ Output saved: customer_risk_segmentation_xgb.csv")

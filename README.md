@@ -1,45 +1,69 @@
-# Delinquency Classifier - Credit Risk ML Pipeline
+# Credit Delinquency Prediction
 
-A financial risk analytics and classification model predicting credit card delinquencies, deploying SMOTE class balancing and XGBoost modeling.
+Tests whether customer data can predict missed loan payments.
 
-# Overview
-Financial institutions struggle to identify customer credit card delinquencies early because transaction records are highly unbalanced, with default cases representing only a tiny fraction of total accounts. Machine learning models trained on unbalanced datasets default to predicting the majority class, missing high-risk cases. `Delinquency Classifier` implements a machine learning pipeline that applies SMOTE (Synthetic Minority Over-sampling Technique) to balance datasets and evaluates Random Forest and XGBoost classifiers to predict delinquencies, improving risk detection.
+<!-- demo:start -->
+[![Watch the demo of Credit Delinquency Prediction](https://sreechakra180.github.io/project-videos/credit-risk-job-simulation/thumb.jpg)](https://sreechakra180.github.io/project-videos/credit-risk-job-simulation/)
 
-# Core Engineering Highlights
-* **SMOTE Over-sampling Pipeline**: Addresses class imbalance by generating synthetic minority-class vectors before model training.
-* **XGBoost Risk Modeling**: Builds and tunes gradient boosting classifiers to maximize recall on delinquent accounts.
-* **Random Forest Benchmarking**: Compares Random Forest classifiers against XGBoost to evaluate metrics (Precision, Recall, ROC-AUC).
-* **Exploratory Analytics Reports**: Includes detailed data analysis summaries mapping risk factors and feature importances.
+**[Watch the video](https://sreechakra180.github.io/project-videos/credit-risk-job-simulation/)** (2:56, AI voice) · **[MP4 file](https://sreechakra180.github.io/project-videos/credit-risk-job-simulation/video.mp4)** · [Architecture](./ARCHITECTURE.md) · [Narration script](./DEMO_SCRIPT.md)
 
-# What Makes This Project Different
-This project focuses on model auditing for financial operations. Instead of optimizing for overall accuracy, it optimizes for **Recall** on minority classes (the delinquent accounts), minimizing financial loss for the lender. The pipeline uses cross-validation splits to verify that synthetic samples do not leak into evaluation folds.
+**Status:** Completed - live tested, with a negative result
+<!-- demo:end -->
 
-# System Architecture
+## The problem
+
+Lenders want to help customers before they miss payments, but first they need to know who is at risk.
+
+## What it does
+
+- 500 customer records
+- Three models compared
+- Risk groups saved as CSV
+- Written analysis and plan
+
+## How it works
+
 ```mermaid
-graph TD
-    Raw[Raw Account Data] --> |Data Cleansing| Processed[Cleaned Data]
-    Processed --> |Feature Scaling| Scaled[Scaled Data]
-    Scaled --> |SMOTE Ingestion| Balanced[Balanced Training Data]
-    Balanced --> |Model Training| XGBoost[XGBoost Classifier]
-    XGBoost --> |Metrics Auditing| Evaluation[Evaluation Matrix]
+flowchart LR
+    n00["Customer data<br/>Book1.xlsx"]
+    n10["Features<br/>Payments, score, debt"]
+    n20["Logistic regression<br/>Baseline"]
+    n21["Random forest<br/>Week 2"]
+    n22["XGBoost with SMOTE<br/>Week 2"]
+    n30["Risk files<br/>CSV"]
+    n00 --> n10
+    n10 --> n20
+    n10 --> n21
+    n10 --> n22
+    n20 --> n30
+    n21 --> n30
+    n22 --> n30
 ```
-* **ETL Pipeline**: Cleans, scales, and prepares account histories.
-* **SMOTE Engine**: Synthesizes minority risk profiles.
-* **Inference Core**: Trained XGBoost weights forecasting customer defaults.
 
-# Tech Stack & Engineering Rationale
-* **Python** -> Rapid modeling and standard data science libraries.
-* **XGBoost** -> High-performance gradient boosted trees for tabular prediction.
-* **Imbalanced-learn (SMOTE)** -> Specialized library for dataset balancing.
-* **Pandas & Scikit-learn** -> Modular data manipulation and evaluation metrics.
+| Part | Where | What it does |
+|---|---|---|
+| Baseline | `WEEK1 EDA.PY` | Logistic regression |
+| Forest | `week2 forest model.py` | Random forest |
+| XGBoost | `week2_xgboost_smote.py` | Balanced training |
+| Report | `Business Summary Report by sree chakra reddy.pdf` | Summary |
 
-# Engineering Challenges Solved
-* **Overfitting from Synthetic Leakage**: Running SMOTE before cross-validation splitting causes data leakage, artificially inflating model accuracy. The pipeline solves this by implementing SMOTE within structured cross-validation pipelines (imblearn Pipeline), ensuring synthetic data is generated only on training folds and never on validation folds.
+## Design decisions
 
-# Future Expansion
-* **Deep Learning Classifiers**: Integrate PyTorch TabNet neural networks to benchmark tabular performance.
-* **Real-time Scoring API**: Build a scoring endpoint to audit credit applications in real time.
-* **SHAP Interpretability**: Implement SHAP (SHapley Additive exPlanations) to explain individual risk scores to regulators.
+- Three models show that the limit is the data, not the algorithm
 
-# Developer Notes
-This project was focused on addressing class imbalance in credit datasets. Prototyping compared different resampling techniques, showing that gradient boosting combined with targeted over-sampling delivers optimal risk detection.
+## Run it
+
+```
+pip install pandas scikit-learn xgboost imbalanced-learn openpyxl seaborn
+python "week2 forest model.py"
+```
+
+## Built with
+
+Python, pandas, scikit-learn, XGBoost, imbalanced-learn
+
+## Known limits
+
+- Virtual job simulation, not employment at the company
+- No model finds any late payer in the test set (AUC 0.40 to 0.44)
+- The risk CSV files are not reliable

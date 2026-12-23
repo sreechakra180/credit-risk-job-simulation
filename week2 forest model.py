@@ -68,7 +68,7 @@ plt.title("Confusion Matrix - Random Forest")
 plt.xlabel("Predicted")
 plt.ylabel("Actual")
 plt.tight_layout()
-plt.savefig("D:/projects/TATA INTERSHIP/random_forest_confusion_matrix.png")
+plt.savefig("random_forest_confusion_matrix.png")
 plt.close()
 
 # === STEP 9: Predict on Full Dataset ===
@@ -86,7 +86,7 @@ def risk_label(prob):
 df["Risk_Segment"] = df["Delinquency_Prob"].apply(risk_label)
 
 # === STEP 10: Save Final Output ===
-output_path = "D:/projects/TATA INTERSHIP/customer_risk_random_forest.csv"
+output_path = "customer_risk_random_forest.csv"
 df.to_csv(output_path, index=False)
 print(f"\n✅ Risk segmentation saved to: {output_path}")
 print("📁 Confusion matrix saved to: random_forest_confusion_matrix.png")

@@ -5,3 +5,7 @@ dist/
 build/
 __pycache__/
 *.zip
+*.log
+.venv/
+*.db
+*.tmp
