@@ -5,7 +5,7 @@ Tests whether customer data can predict missed loan payments.
 <!-- demo:start -->
 [![Watch the demo of Credit Delinquency Prediction](https://sreechakra180.github.io/project-videos/credit-risk-job-simulation/thumb.jpg)](https://sreechakra180.github.io/project-videos/credit-risk-job-simulation/)
 
-**[Watch the video](https://sreechakra180.github.io/project-videos/credit-risk-job-simulation/)** (2:56, AI voice) · **[MP4 file](https://sreechakra180.github.io/project-videos/credit-risk-job-simulation/video.mp4)** · [Architecture](./ARCHITECTURE.md) · [Narration script](./DEMO_SCRIPT.md)
+**[Watch the video](https://sreechakra180.github.io/project-videos/credit-risk-job-simulation/)** (3:10, AI voice) · **[MP4 file](https://sreechakra180.github.io/project-videos/credit-risk-job-simulation/video.mp4)** · [Architecture](./ARCHITECTURE.md) · [Narration script](./DEMO_SCRIPT.md)
 
 **Status:** Completed - live tested, with a negative result
 <!-- demo:end -->
